@@ -1,0 +1,71 @@
+{
+  "id": "bf1-monthly-electrical",
+  "version": 1,
+  "enabled": false,
+  "reportName": "BF-1 Monthly Electrical Report",
+  "timezone": "Asia/Kolkata",
+  "plantName": "BF-1",
+  "period": {
+    "type": "monthly",
+    "startDayOfMonth": 15,
+    "startTime": "00:00",
+    "endDayOfMonth": 14,
+    "endTime": "23:59",
+    "endBoundary": "inclusiveMinute"
+  },
+  "trigger": { "afterPeriodEndMinutes": 60 },
+  "workbook": {
+    "fileNameTemplate": "BF1_Monthly_{{periodStartCompact}}_{{periodEndCompact}}.xlsx",
+    "sheetName": "Monthly Summary",
+    "headings": [
+      {
+        "textTemplate": "BF-1 Monthly Electrical Report",
+        "range": { "from": { "row": 1, "column": 1 }, "to": { "row": 1, "column": 4 } },
+        "style": { "fontSize": 16, "bold": true, "backgroundColor": "#1F4E78", "fontColor": "#FFFFFF", "border": "thin", "horizontalAlignment": "center" }
+      },
+      {
+        "textTemplate": "Data period: {{periodStart}} to {{periodEnd}}",
+        "range": { "from": { "row": 2, "column": 1 }, "to": { "row": 2, "column": 4 } },
+        "style": { "backgroundColor": "#D9EAF7", "border": "thin", "horizontalAlignment": "center" }
+      }
+    ],
+    "staticCells": [
+      {
+        "range": { "from": { "row": 3, "column": 1 }, "to": { "row": 3, "column": 4 } },
+        "value": null,
+        "style": { "backgroundColor": "#000000", "border": "thin" }
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "monthly-node-1251-sum",
+      "deviceNodeId": 1251,
+      "parameterName": "Replace with Parameter Name - Monthly Sum",
+      "sampling": { "type": "entire" },
+      "operation": { "type": "sum", "countCondition": { "type": "none" } },
+      "arithmetic": { "type": "none" },
+      "output": { "type": "cell", "labelCell": { "row": 5, "column": 1 }, "valueCell": { "row": 5, "column": 2 } },
+      "labelStyle": { "bold": true, "backgroundColor": "#D9EAD3", "border": "thin" },
+      "valueStyle": { "numberFormat": "0.0000", "border": "thin" }
+    },
+    {
+      "id": "monthly-node-1251-daily-average",
+      "deviceNodeId": 1251,
+      "parameterName": "Replace with Parameter Name",
+      "sampling": { "type": "custom", "interval": "1 day" },
+      "operation": { "type": "average", "countCondition": { "type": "none" } },
+      "arithmetic": { "type": "none" },
+      "output": { "type": "table", "startCell": { "row": 8, "column": 1 }, "includeHeaders": true, "valueHeader": "Daily Average", "maximumRows": 31 },
+      "labelStyle": { "bold": true, "backgroundColor": "#1F4E78", "fontColor": "#FFFFFF", "border": "thin" },
+      "valueStyle": { "numberFormat": "0.0000", "border": "thin" }
+    }
+  ],
+  "derivedCells": [],
+  "email": {
+    "to": ["bf1.manager@company.com"],
+    "cc": [],
+    "subjectTemplate": "{{reportName}} | {{periodStartDate}} to {{periodEndDate}}",
+    "bodyTemplate": "Dear Team,\n\nPlease find attached {{reportName}} for {{periodStart}} to {{periodEnd}}.\n\nRegards,\nCentral Historian"
+  }
+}

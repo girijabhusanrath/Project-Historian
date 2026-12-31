@@ -1,0 +1,71 @@
+{
+  "id": "bf1-weekly-electrical",
+  "version": 1,
+  "enabled": false,
+  "reportName": "BF-1 Weekly Electrical Report",
+  "timezone": "Asia/Kolkata",
+  "plantName": "BF-1",
+  "period": {
+    "type": "weekly",
+    "startDay": "monday",
+    "startTime": "00:00",
+    "endDay": "sunday",
+    "endTime": "23:59",
+    "endBoundary": "inclusiveMinute"
+  },
+  "trigger": { "afterPeriodEndMinutes": 30 },
+  "workbook": {
+    "fileNameTemplate": "BF1_Weekly_{{periodStartCompact}}_{{periodEndCompact}}.xlsx",
+    "sheetName": "Weekly Summary",
+    "headings": [
+      {
+        "textTemplate": "BF-1 Weekly Electrical Report",
+        "range": { "from": { "row": 1, "column": 1 }, "to": { "row": 1, "column": 4 } },
+        "style": { "fontSize": 16, "bold": true, "backgroundColor": "#1F4E78", "fontColor": "#FFFFFF", "border": "thin", "horizontalAlignment": "center" }
+      },
+      {
+        "textTemplate": "Data period: {{periodStart}} to {{periodEnd}}",
+        "range": { "from": { "row": 2, "column": 1 }, "to": { "row": 2, "column": 4 } },
+        "style": { "backgroundColor": "#D9EAF7", "border": "thin", "horizontalAlignment": "center" }
+      }
+    ],
+    "staticCells": [
+      {
+        "range": { "from": { "row": 3, "column": 1 }, "to": { "row": 3, "column": 4 } },
+        "value": null,
+        "style": { "backgroundColor": "#000000", "border": "thin" }
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "weekly-node-1251-between-count",
+      "deviceNodeId": 1251,
+      "parameterName": "Replace with Parameter Name - Values Between 100 and 500",
+      "sampling": { "type": "entire" },
+      "operation": { "type": "count", "countCondition": { "type": "between", "minimum": 100, "maximum": 500, "inclusive": true } },
+      "arithmetic": { "type": "none" },
+      "output": { "type": "cell", "labelCell": { "row": 5, "column": 1 }, "valueCell": { "row": 5, "column": 2 } },
+      "labelStyle": { "bold": true, "backgroundColor": "#FFF2CC", "border": "thin" },
+      "valueStyle": { "numberFormat": "0", "border": "thin" }
+    },
+    {
+      "id": "weekly-node-1251-maximum",
+      "deviceNodeId": 1251,
+      "parameterName": "Replace with Parameter Name - Weekly Maximum",
+      "sampling": { "type": "entire" },
+      "operation": { "type": "maximum", "countCondition": { "type": "none" } },
+      "arithmetic": { "type": "none" },
+      "output": { "type": "cell", "labelCell": { "row": 6, "column": 1 }, "valueCell": { "row": 6, "column": 2 } },
+      "labelStyle": { "bold": true, "backgroundColor": "#D9EAD3", "border": "thin" },
+      "valueStyle": { "numberFormat": "0.0000", "border": "thin" }
+    }
+  ],
+  "derivedCells": [],
+  "email": {
+    "to": ["bf1.manager@company.com"],
+    "cc": [],
+    "subjectTemplate": "{{reportName}} | {{periodStartDate}} to {{periodEndDate}}",
+    "bodyTemplate": "Dear Team,\n\nPlease find attached {{reportName}} for {{periodStart}} to {{periodEnd}}.\n\nRegards,\nCentral Historian"
+  }
+}

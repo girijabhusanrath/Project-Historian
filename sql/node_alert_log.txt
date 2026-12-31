@@ -1,0 +1,37 @@
+CREATE TABLE node_alert_log (
+    time TIMESTAMPTZ NOT NULL,
+    device_node_id BIGINT NOT NULL,
+    alert_level TEXT NOT NULL,
+    trigger_value DOUBLE PRECISION,
+    message TEXT,
+    status TEXT NOT NULL DEFAULT 'ACTIVE',
+
+    CONSTRAINT fk_node_alert_log_device_node
+        FOREIGN KEY (device_node_id)
+        REFERENCES device_node(id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+SELECT create_hypertable(
+    'node_alert_log',
+    'time',
+    chunk_time_interval => INTERVAL '7 days',
+    if_not_exists => TRUE
+);
+
+ALTER TABLE node_alert_log SET (
+    timescaledb.compress,
+    timescaledb.compress_segmentby = 'device_node_id, alert_level',
+    timescaledb.compress_orderby = 'time DESC'
+);
+
+SELECT add_compression_policy('node_alert_log', INTERVAL '14 days');
+
+CREATE INDEX idx_node_alert_log_node_time
+ON node_alert_log (device_node_id, time DESC);
+
+CREATE INDEX idx_node_alert_log_status
+ON node_alert_log (status, time DESC);
+username= experionadmin
+password = mngr1

@@ -1,0 +1,27 @@
+CREATE TABLE node_alert (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    device_node_id BIGINT NOT NULL,
+    alert_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+ 
+    high_max DOUBLE PRECISION,
+    high_min DOUBLE PRECISION,
+    low_max DOUBLE PRECISION,
+    low_min DOUBLE PRECISION,
+ 
+    above_hmax_com TEXT,
+    bw_hmax_min_com TEXT,
+    bw_lmin_max_com TEXT,
+    low_lmin_com TEXT,
+ 
+    CONSTRAINT pk_node_alert
+        PRIMARY KEY (id),
+ 
+    CONSTRAINT fk_node_alert_device_node
+        FOREIGN KEY (device_node_id)
+        REFERENCES device_node(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+ 
+    CONSTRAINT uq_node_alert_device_node
+        UNIQUE (device_node_id)
+);

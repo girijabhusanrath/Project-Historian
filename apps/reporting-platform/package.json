@@ -1,0 +1,29 @@
+{
+  "name": "@historian/reporting-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start:registry": "node --env-file=.env src/main.js registry",
+    "start:scheduler": "node --env-file=.env src/main.js scheduler",
+    "start:node-monitor": "node --env-file=.env src/main.js node-monitor",
+    "start:outbox": "node --env-file=.env src/main.js outbox",
+    "start:worker": "node --env-file=.env src/main.js worker",
+    "start:mail": "node --env-file=.env src/main.js mail",
+    "start:cleanup": "node --env-file=.env src/main.js cleanup",
+    "start:api": "node --env-file=.env src/main.js api",
+    "smoke:workbook": "node scripts/smoke-workbook.js"
+  },
+  "dependencies": {
+    "@historian/reporting": "file:../../packages/reporting",
+    "@historian/shared": "file:../../packages/shared",
+    "fastify": "5.12.0",
+    "kafkajs": "2.2.4",
+    "luxon": "3.7.2",
+    "nodemailer": "7.0.6",
+    "pg": "8.23.0",
+    "pino": "9.9.4",
+    "zod": "4.4.3"
+  }
+}

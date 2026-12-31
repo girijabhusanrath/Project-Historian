@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0",
+  "report": {
+    "id": "hourly-node-report",
+    "name": "Hourly Node Report",
+    "enabled": true,
+    "generationModel": "JSON_WORKBOOK"
+  },
+  "trigger": {
+    "type": "TIME_INTERVAL",
+    "timezone": "Asia/Kolkata",
+    "startAt": "2026-11-27T00:00:00",
+    "interval": {
+      "value": 1,
+      "unit": "hour"
+    },
+    "repetitive": 1,
+    "cycleMode": "CONTINUOUS",
+    "afterPeriodEndMinutes": 0,
+    "catchUp": {
+      "policy": "ALL_MISSED",
+      "maxBacklog": 1000
+    }
+  },
+  "dataSource": {
+    "type": "TIMESCALEDB",
+    "connectionRef": "historian",
+    "queryTimeoutMs": 30000
+  },
+  "nodes": [
+    {
+      "id": "example-node",
+      "deviceNodeId": 123,
+      "dataType": "NUMBER",
+      "unit": "unit",
+      "valueHandling": {
+        "null": "IGNORE",
+        "zero": "INCLUDE"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "hourly-total",
+      "name": "Hourly total",
+      "nodeRef": "example-node",
+      "unit": "unit",
+      "precision": 2,
+      "sampling": {
+        "type": "ENTIRE_PERIOD"
+      },
+      "aggregation": {
+        "type": "SUM"
+      },
+      "output": {
+        "type": "CELL",
+        "sheet": "Summary",
+        "labelCell": "A4",
+        "valueCell": "B4"
+      }
+    }
+  ],
+  "calculations": [],
+  "workbook": {
+    "metadata": {
+      "periodStart": {
+        "sheet": "Summary",
+        "cell": "B1"
+      },
+      "periodEnd": {
+        "sheet": "Summary",
+        "cell": "B2"
+      },
+      "generatedAt": {
+        "sheet": "Summary",
+        "cell": "B3"
+      }
+    },
+    "sheets": [
+      {
+        "name": "Summary",
+        "order": 1,
+        "columns": [
+          {
+            "column": "A",
+            "width": 24
+          },
+          {
+            "column": "B",
+            "width": 24
+          }
+        ],
+        "rows": [
+          {
+            "cells": {
+              "A1": {
+                "value": {
+                  "type": "LITERAL",
+                  "ref": "Period start"
+                }
+              }
+            }
+          },
+          {
+            "cells": {
+              "A2": {
+                "value": {
+                  "type": "LITERAL",
+                  "ref": "Period end"
+                }
+              }
+            }
+          },
+          {
+            "cells": {
+              "A3": {
+                "value": {
+                  "type": "LITERAL",
+                  "ref": "Generated at"
+                }
+              }
+            }
+          }
+        ],
+        "mergedCells": [],
+        "freezePanes": {
+          "row": 1
+        }
+      }
+    ],
+    "charts": [],
+    "formulas": []
+  },
+  "email": {
+    "enabled": false,
+    "recipients": {
+      "to": [
+        "reports@example.com",
+        "operations@partner.org"
+      ],
+      "cc": [
+        "supervisor@example.com"
+      ],
+      "bcc": []
+    },
+    "message": {
+      "subject": "Hourly node report",
+      "body": "Attached is the hourly node report."
+    },
+    "attachment": {
+      "enabled": true,
+      "required": true,
+      "format": "xlsx"
+    }
+  },
+  "output": {
+    "directory": "hourly",
+    "filename": "{{report.id}}_{{period.startCompact}}_{{period.endCompact}}_{{run.id}}.xlsx",
+    "overwrite": false,
+    "retention": {
+      "enabled": true,
+      "days": 365
+    }
+  }
+}

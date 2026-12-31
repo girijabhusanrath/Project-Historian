@@ -1,0 +1,20 @@
+CREATE TABLE device_node (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    device_id BIGINT NOT NULL,
+    node_id TEXT NOT NULL,
+    param_name TEXT NOT NULL,
+    unit TEXT,
+    colour TEXT,
+ 
+    CONSTRAINT pk_device_node
+        PRIMARY KEY (id),
+ 
+    CONSTRAINT fk_device_node_device
+        FOREIGN KEY (device_id)
+        REFERENCES plant_device(id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+ 
+    CONSTRAINT uq_device_node
+        UNIQUE (device_id, node_id)
+);

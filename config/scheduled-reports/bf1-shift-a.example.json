@@ -1,0 +1,202 @@
+{
+  "id": "bf1-shift-a-electrical",
+  "version": 1,
+  "enabled": false,
+  "reportName": "BF-1 Electrical Shift A Report",
+  "timezone": "Asia/Kolkata",
+  "plantName": "BF-1",
+  "period": {
+    "type": "shift",
+    "shiftCode": "A",
+    "startTime": "06:00",
+    "endTime": "14:00",
+    "endBoundary": "exclusive",
+    "durationHours": 8
+  },
+  "trigger": {
+    "afterPeriodEndMinutes": 10
+  },
+  "workbook": {
+    "fileNameTemplate": "BF1_Shift_A_{{periodStartCompact}}_{{periodEndCompact}}.xlsx",
+    "sheetName": "Shift A Summary",
+    "columnWidths": [
+      { "column": 1, "width": 42 },
+      { "column": 2, "width": 20 },
+      { "column": 3, "width": 20 },
+      { "column": 4, "width": 20 },
+      { "column": 5, "width": 20 },
+      { "column": 6, "width": 20 }
+    ],
+    "headings": [
+      {
+        "textTemplate": "BF-1 Electrical Shift A Report",
+        "range": { "from": { "row": 1, "column": 1 }, "to": { "row": 1, "column": 6 } },
+        "style": {
+          "fontSize": 16,
+          "bold": true,
+          "backgroundColor": "#1F4E78",
+          "fontColor": "#FFFFFF",
+          "border": "thin",
+          "horizontalAlignment": "center"
+        }
+      },
+      {
+        "textTemplate": "Data period: {{periodStart}} to {{periodEnd}}",
+        "range": { "from": { "row": 2, "column": 1 }, "to": { "row": 2, "column": 6 } },
+        "style": {
+          "fontSize": 11,
+          "backgroundColor": "#D9EAF7",
+          "border": "thin",
+          "horizontalAlignment": "center"
+        }
+      },
+      {
+        "textTemplate": "Generated at: {{generatedAt}}",
+        "range": { "from": { "row": 3, "column": 1 }, "to": { "row": 3, "column": 6 } },
+        "style": { "fontSize": 10, "border": "thin", "horizontalAlignment": "center" }
+      }
+    ],
+    "staticCells": [
+      {
+        "range": { "from": { "row": 4, "column": 1 }, "to": { "row": 4, "column": 6 } },
+        "value": null,
+        "style": { "backgroundColor": "#000000", "border": "thin" }
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "fdr25-current-sum",
+      "deviceNodeId": 1251,
+      "parameterName": "Feeder 25 Current Sum",
+      "sampling": { "type": "entire" },
+      "operation": { "type": "sum", "countCondition": { "type": "none" } },
+      "arithmetic": { "type": "none" },
+      "output": {
+        "type": "cell",
+        "labelCell": { "row": 6, "column": 1 },
+        "valueCell": { "row": 6, "column": 2 }
+      },
+      "labelStyle": { "bold": true, "backgroundColor": "#D9EAD3", "border": "thin" },
+      "valueStyle": { "numberFormat": "0.0000", "border": "thin" }
+    },
+    {
+      "id": "fdr25-current-between-count",
+      "deviceNodeId": 1251,
+      "parameterName": "Feeder 25 Current Values Between 100 and 500",
+      "sampling": { "type": "entire" },
+      "operation": {
+        "type": "count",
+        "countCondition": { "type": "between", "minimum": 100, "maximum": 500, "inclusive": true }
+      },
+      "arithmetic": { "type": "none" },
+      "output": {
+        "type": "cell",
+        "labelCell": { "row": 7, "column": 1 },
+        "valueCell": { "row": 7, "column": 2 }
+      },
+      "labelStyle": { "bold": true, "backgroundColor": "#FFF2CC", "border": "thin" },
+      "valueStyle": { "numberFormat": "0", "border": "thin" }
+    },
+    {
+      "id": "fdr25-voltage-plus-current",
+      "deviceNodeId": 1252,
+      "parameterName": "Feeder 25 Average Voltage + Current Sum",
+      "sampling": { "type": "entire" },
+      "operation": { "type": "average", "countCondition": { "type": "none" } },
+      "arithmetic": {
+        "type": "add",
+        "operand": { "type": "earlierOutput", "outputId": "fdr25-current-sum" }
+      },
+      "output": {
+        "type": "cell",
+        "labelCell": { "row": 8, "column": 1 },
+        "valueCell": { "row": 8, "column": 2 }
+      },
+      "labelStyle": { "bold": true, "backgroundColor": "#D9EAD3", "border": "thin" },
+      "valueStyle": { "numberFormat": "0.0000", "border": "thin" }
+    },
+    {
+      "id": "fdr25-maximum-plus-cell",
+      "deviceNodeId": 1253,
+      "parameterName": "Maximum Reading + Cell B6",
+      "sampling": { "type": "entire" },
+      "operation": { "type": "maximum", "countCondition": { "type": "none" } },
+      "arithmetic": { "type": "add", "operand": { "type": "cell", "reference": "B6" } },
+      "output": {
+        "type": "cell",
+        "labelCell": { "row": 9, "column": 1 },
+        "valueCell": { "row": 9, "column": 2 }
+      },
+      "labelStyle": { "bold": true, "backgroundColor": "#FCE4D6", "border": "thin" },
+      "valueStyle": { "numberFormat": "0.0000", "border": "thin" }
+    },
+    {
+      "id": "fdr25-voltage-15-minute-average",
+      "deviceNodeId": 1252,
+      "parameterName": "Feeder 25 Voltage",
+      "sampling": { "type": "custom", "interval": "15 minutes" },
+      "operation": { "type": "average", "countCondition": { "type": "none" } },
+      "arithmetic": { "type": "none" },
+      "output": {
+        "type": "table",
+        "startCell": { "row": 15, "column": 1 },
+        "includeHeaders": true,
+        "valueHeader": "15 Minute Average Voltage",
+        "maximumRows": 40
+      },
+      "labelStyle": {
+        "bold": true,
+        "backgroundColor": "#1F4E78",
+        "fontColor": "#FFFFFF",
+        "border": "thin"
+      },
+      "valueStyle": { "numberFormat": "0.0000", "border": "thin" }
+    }
+  ],
+  "derivedCells": [
+    {
+      "id": "combined-critical-value",
+      "label": "Combined Critical Value",
+      "labelCell": { "row": 11, "column": 1 },
+      "valueCell": { "row": 11, "column": 2 },
+      "formula": "=B6+B8-B9+B12",
+      "labelStyle": {
+        "fontSize": 12,
+        "bold": true,
+        "backgroundColor": "#FF9999",
+        "border": "medium"
+      },
+      "valueStyle": {
+        "fontSize": 12,
+        "bold": true,
+        "numberFormat": "0.0000",
+        "backgroundColor": "#FF9999",
+        "border": "medium"
+      }
+    },
+    {
+      "id": "manual-adjustment",
+      "label": "Manual Adjustment (enter value in B12)",
+      "labelCell": { "row": 12, "column": 1 },
+      "valueCell": { "row": 12, "column": 2 },
+      "labelStyle": {
+        "bold": true,
+        "backgroundColor": "#FFF2CC",
+        "border": "thin",
+        "wrapText": true
+      },
+      "valueStyle": {
+        "numberFormat": "0.0000",
+        "backgroundColor": "#FFF2CC",
+        "border": "thin"
+      }
+    }
+  ],
+  "email": {
+    "to": ["bf1.manager@company.com"],
+    "cc": ["electrical.team@company.com"],
+    "subjectTemplate": "{{reportName}} | {{periodStartDate}} to {{periodEndDate}}",
+    "bodyTemplate": "Dear Team,\n\nPlease find attached {{reportName}} for {{periodStart}} to {{periodEnd}}.\n\nGenerated: {{generatedAt}}\nFile: {{fileName}}\n\nRegards,\nCentral Historian"
+  }
+}

@@ -1,0 +1,35 @@
+CREATE TABLE opc_node_data (
+    time TIMESTAMPTZ NOT NULL,
+    device_node_id BIGINT NOT NULL,
+ 
+    v_num DOUBLE PRECISION,
+    v_bool BOOLEAN,
+    v_string TEXT,
+ 
+    CONSTRAINT fk_opc_node_data_device_node
+        FOREIGN KEY (device_node_id)
+        REFERENCES device_node(id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+SELECT create_hypertable(
+    'opc_node_data',
+    'time',
+    chunk_time_interval => INTERVAL '1 day',
+    if_not_exists => TRUE
+);
+
+
+ALTER TABLE opc_node_data SET (
+    timescaledb.compress,
+    timescaledb.compress_segmentby = 'device_node_id',
+    timescaledb.compress_orderby = 'time DESC'
+);
+SELECT add_compression_policy('opc_node_data', INTERVAL '7 days');
+
+CREATE INDEX idx_opc_node_data_node_time
+ON opc_node_data (device_node_id, time DESC);
+
+CREATE UNIQUE INDEX idx_opc_node_data_node_time
+ON opc_node_data (device_node_id, time);

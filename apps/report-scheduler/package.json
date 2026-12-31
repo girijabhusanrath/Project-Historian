@@ -1,0 +1,20 @@
+{
+  "name": "@historian/report-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@historian/reporting": "file:../../packages/reporting",
+    "@historian/shared": "file:../../packages/shared",
+    "kafkajs": "2.2.4",
+    "pg": "8.23.0",
+    "pino": "9.9.4",
+    "zod": "4.4.3"
+  }
+}

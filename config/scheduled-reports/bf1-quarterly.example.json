@@ -1,0 +1,56 @@
+{
+  "id": "bf1-quarterly-electrical",
+  "version": 1,
+  "enabled": false,
+  "reportName": "BF-1 Quarterly Electrical Report",
+  "timezone": "Asia/Kolkata",
+  "plantName": "BF-1",
+  "period": {
+    "type": "quarterly",
+    "startMonth": 1,
+    "startDayOfMonth": 1,
+    "startTime": "00:00",
+    "endDayOfMonth": "lastDay",
+    "endTime": "23:59",
+    "endBoundary": "inclusiveMinute"
+  },
+  "trigger": { "afterPeriodEndMinutes": 60 },
+  "workbook": {
+    "fileNameTemplate": "BF1_Quarterly_{{periodStartCompact}}_{{periodEndCompact}}.xlsx",
+    "sheetName": "Quarterly Summary",
+    "columnWidths": [{ "column": 1, "width": 42 }, { "column": 2, "width": 20 }],
+    "headings": [
+      {
+        "textTemplate": "BF-1 Quarterly Electrical Report",
+        "range": { "from": { "row": 1, "column": 1 }, "to": { "row": 1, "column": 2 } },
+        "style": { "fontSize": 16, "bold": true, "backgroundColor": "#1F4E78", "fontColor": "#FFFFFF", "border": "thin", "horizontalAlignment": "center" }
+      },
+      {
+        "textTemplate": "Data period: {{periodStart}} to {{periodEnd}}",
+        "range": { "from": { "row": 2, "column": 1 }, "to": { "row": 2, "column": 2 } },
+        "style": { "backgroundColor": "#D9EAF7", "border": "thin", "horizontalAlignment": "center" }
+      }
+    ],
+    "staticCells": []
+  },
+  "parameters": [
+    {
+      "id": "quarterly-node-1251-difference",
+      "deviceNodeId": 1251,
+      "parameterName": "Replace with Parameter Name - Quarterly Difference",
+      "sampling": { "type": "entire" },
+      "operation": { "type": "difference", "countCondition": { "type": "none" } },
+      "arithmetic": { "type": "none" },
+      "output": { "type": "cell", "labelCell": { "row": 5, "column": 1 }, "valueCell": { "row": 5, "column": 2 } },
+      "labelStyle": { "bold": true, "backgroundColor": "#D9EAD3", "border": "thin", "wrapText": true },
+      "valueStyle": { "numberFormat": "0.0000", "border": "thin" }
+    }
+  ],
+  "derivedCells": [],
+  "email": {
+    "to": ["bf1.manager@company.com"],
+    "cc": [],
+    "subjectTemplate": "{{reportName}} | {{periodStartDate}} to {{periodEndDate}}",
+    "bodyTemplate": "Dear Team,\n\nPlease find attached {{reportName}} for {{periodStart}} to {{periodEnd}}.\n\nRegards,\nCentral Historian"
+  }
+}

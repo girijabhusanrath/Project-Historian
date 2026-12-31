@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "1.0",
+  "report": {
+    "id": "energy-consumption-daily",
+    "name": "BF-2 Energy Consumption daily report",
+    "enabled": true,
+    "generationModel": "EXCEL_TEMPLATE"
+  },
+  "trigger": {
+    "type": "TIME_INTERVAL",
+    "timezone": "Asia/Kolkata",
+    "startAt": "2026-12-11T21:45:00",
+    "interval": { "value": 24, "unit": "hour" },
+    "repetitive": 1,
+    "cycleMode": "CONTINUOUS",
+    "afterPeriodEndMinutes": 4,
+    "catchUp": { "policy": "ALL_MISSED", "maxBacklog": 1000 }
+  },
+   "dataSource": {
+    "type": "TIMESCALEDB",
+    "connectionRef": "historian",
+    "queryTimeoutMs": 30000
+  },
+  "nodes": [
+    {
+      "id": "inba-kwh",
+      "deviceNodeId": 506,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+     {
+      "id": "ph03-kwh",
+      "deviceNodeId": 657,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+     {
+      "id": "ph04-kwh",
+      "deviceNodeId": 669,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "ph12-kwh",
+      "deviceNodeId": 571,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "ph13-kwh",
+      "deviceNodeId": 582,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "vpsa-1-ht-11-kwh",
+      "deviceNodeId": 20,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "vpsa-2-ht-19-kwh",
+      "deviceNodeId": 80,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "vpsa-3-ht-38-kwh",
+      "deviceNodeId": 323,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "ht-panel-3-ep-2-kwh",
+      "deviceNodeId": 347,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "ht-panel-4-rmpp-5-kwh",
+      "deviceNodeId": 419,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "ht-panel-19-rmpp-5-kwh",
+      "deviceNodeId": 800,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "ht-panel-21-rmpp-5-kwh",
+      "deviceNodeId": 117,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "boiler-1-ht-17-kwh",
+      "deviceNodeId": 56,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "boiler-2-ht-40-kwh",
+      "deviceNodeId": 359,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "bf2-bh-kwh",
+      "deviceNodeId": 491,
+      "dataType": "NUMBER",
+      "unit": "KWH",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    },
+    {
+      "id": "bf2-tot-hm-prod",
+      "deviceNodeId": 891,
+      "dataType": "NUMBER",
+      "unit": "TON",
+      "valueHandling": { "null": "IGNORE", "zero": "INCLUDE" }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "inba-erg-con",
+      "name": "INBA",
+      "nodeRef": "inba-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "B4", "valueCell": "B5" }
+    },
+    {
+      "id": "ph03-erg-con",
+      "name": "PH-03",
+      "nodeRef": "ph03-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "C4", "valueCell": "C5" }
+    },
+    {
+      "id": "ph04-erg-con",
+      "name": "PH-04",
+      "nodeRef": "ph04-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "D4", "valueCell": "D5" }
+    },
+    {
+      "id": "ph12-erg-con",
+      "name": "PH-12",
+      "nodeRef": "ph12-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "E4", "valueCell": "E5" }
+    },
+    {
+      "id": "ph13-erg-con",
+      "name": "PH-13",
+      "nodeRef": "ph13-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "F4", "valueCell": "F5" }
+    },
+    {
+      "id": "vpsa-1-ht-11-erg-con",
+      "name": "VPSA-1 (HT-11)",
+      "nodeRef": "vpsa-1-ht-11-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "G4", "valueCell": "G5" }
+    },
+    {
+      "id": "vpsa-2-ht-19-erg-con",
+      "name": "VPSA-2 (HT-19)",
+      "nodeRef": "vpsa-2-ht-19-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "H4", "valueCell": "H5" }
+    },
+    {
+      "id": "vpsa-3-ht-38-erg-con",
+      "name": "VPSA-3 (HT-38)",
+      "nodeRef": "vpsa-3-ht-38-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "I4", "valueCell": "I5" }
+    },
+    {
+      "id": "boiler-1-ht-17-erg-con",
+      "name": "BOILER-1 (HT-17)",
+      "nodeRef": "boiler-1-ht-17-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "J4", "valueCell": "J5" }
+    },
+    {
+      "id": "boiler-2-ht-40-erg-con",
+      "name": "BOILER-2 (HT-40)",
+      "nodeRef": "boiler-2-ht-40-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "K4", "valueCell": "K5" }
+    },
+    {
+      "id": "bf2-tot-hm-prod-ton",
+      "name": "BF-2 TOTAL HOTMETAL PRODUCTION",
+      "nodeRef": "bf2-tot-hm-prod",
+      "unit": "TON",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "LATEST" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "L4", "valueCell": "L5" }
+    },
+    {
+      "id": "ht-panel-3(ep-2)-erg-con",
+      "name": "HT PANEL-3 (EP-2)",
+      "nodeRef": "ht-panel-3-ep-2-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "B6", "valueCell": "B7" }
+    },
+    {
+      "id": "ht-panel-4(rmpp-5)-erg-con",
+      "name": "HT PANEL-4 (RMPP-5)",
+      "nodeRef": "ht-panel-4-rmpp-5-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "C6", "valueCell": "C7" }
+    },
+    {
+      "id": "ht-panel-19(rmpp-5)-erg-con",
+      "name": "HT PANEL-19 (RMPP-5)",
+      "nodeRef": "ht-panel-19-rmpp-5-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "D6", "valueCell": "D7" }
+    },
+    {
+      "id": "ht-panel-21(rmpp-5)-erg-con",
+      "name": "HT PANEL-21 (RMPP-5)",
+      "nodeRef": "ht-panel-21-rmpp-5-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "E6", "valueCell": "E7" }
+    },
+    {
+      "id": "bf2-bh-erg-con",
+      "name": "BF-2 BLOWER HOUSE(B)",
+      "nodeRef": "bf2-bh-kwh",
+      "unit": "KWH",
+      "precision": 2,
+      "sampling": { "type": "ENTIRE_PERIOD" },
+      "aggregation": { "type": "DIFFERENCE" },
+      "output": { "type": "CELL", "sheet": "BF-2-ENERGY-REPORT", "labelCell": "C8", "valueCell": "C9" }
+    }
+  ],
+"calculations": [],
+"workbook": {
+    "metadata": {
+      "periodStart": { "sheet": "BF-2-ENERGY-REPORT", "cell": "F3" },
+      "periodEnd": { "sheet": "BF-2-ENERGY-REPORT", "cell": "J3" },
+      "generatedAt": { "sheet": "BF-2-ENERGY-REPORT", "cell": "M3" }
+    },
+"sheets": [
+      {
+        "name": "BF-2-ENERGY-REPORT",
+        "order": 1,
+        "columns": [],
+        "rows": [
+          { "cells": { "E3": { "value": { "type": "LITERAL", "ref": "Period start" } } } },
+          { "cells": { "I3": { "value": { "type": "LITERAL", "ref": "Period end" } } } },
+          { "cells": { "L3": { "value": { "type": "LITERAL", "ref": "Generated at" } } } }
+        ],
+        "mergedCells": [],
+        "freezePanes": { "row": 1 }
+      }
+    ],
+    "charts": [],
+    "formulas": []
+  },
+  "template": {
+    "file": "BF-2 DAILY REPORT EXP TEMPLATE.xlsx",
+    "validation": {
+  "requiredSheets": [
+    "BF-2-ENERGY-REPORT"
+  ],
+  "requiredCells": [
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "F3", "purpose": "Period start metadata" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "J3", "purpose": "Period end metadata" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "M3", "purpose": "Generated time metadata" },
+
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "B4", "purpose": "INBA metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "B5", "purpose": "INBA metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "C4", "purpose": "PH-03 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "C5", "purpose": "PH-03 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "D4", "purpose": "PH-04 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "D5", "purpose": "PH-04 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "E4", "purpose": "PH-12 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "E5", "purpose": "PH-12 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "F4", "purpose": "PH-13 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "F5", "purpose": "PH-13 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "G4", "purpose": "VPSA-1 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "G5", "purpose": "VPSA-1 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "H4", "purpose": "VPSA-2 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "H5", "purpose": "VPSA-2 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "I4", "purpose": "VPSA-3 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "I5", "purpose": "VPSA-3 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "J4", "purpose": "Boiler-1 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "J5", "purpose": "Boiler-1 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "K4", "purpose": "Boiler-2 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "K5", "purpose": "Boiler-2 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "L4", "purpose": "Hot metal production metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "L5", "purpose": "Hot metal production metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "B6", "purpose": "HT Panel-3 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "B7", "purpose": "HT Panel-3 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "C6", "purpose": "HT Panel-4 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "C7", "purpose": "HT Panel-4 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "D6", "purpose": "HT Panel-19 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "D7", "purpose": "HT Panel-19 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "E6", "purpose": "HT Panel-21 metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "E7", "purpose": "HT Panel-21 metric value" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "C8", "purpose": "Blower House metric label" },
+    { "sheet": "BF-2-ENERGY-REPORT", "cell": "C9", "purpose": "Blower House metric value" }
+  ]
+}
+  }, 
+    "email": {
+    "enabled": true,
+    "recipients": {
+      "to": [
+        "dei.dheid@exp.in"
+      ],
+      "cc": [
+        "duciu.dewdw@exp.in"
+      ],
+      "bcc": []
+    },
+    "message": {
+      "subject": "BF-2 DAILY ENERGY CONSUMPTION",
+      "body": "Dear Sir or Mam,\n\nPlease find attached the Blast Furnance -2 Daily Energy Consumption report.\n\nRegards,\nDigitalization"
+    },
+    "attachment": {
+      "enabled": true,
+      "required": true,
+      "format": "xlsx"
+    }
+  },
+  "output": {
+    "directory": "BF2_DAYLY_ENERGY_REPORT",
+    "filename": "{{report.id}}_{{period.startCompact}}_{{period.endCompact}}_{{run.id}}.xlsx",
+    "overwrite": false,
+    "retention": { "enabled": true, "days": 365 }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "project-historian",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:telemetry": "npm run dev --workspace=@historian/telemetry-service",
+    "dev:api": "npm run dev --workspace=@historian/application-api",
+    "dev:web": "npm run dev --workspace=@historian/web",
+    "start:telemetry": "npm run start --workspace=@historian/telemetry-service",
+    "start:api": "npm run start --workspace=@historian/application-api",
+    "start:report-scheduler": "npm run start --workspace=@historian/report-scheduler",
+    "start:report-worker": "npm run start --workspace=@historian/report-worker",
+    "dev:report-scheduler": "npm run dev --workspace=@historian/report-scheduler",
+    "dev:report-worker": "npm run dev --workspace=@historian/report-worker",
+    "start:report-registry": "npm run start:registry --workspace=@historian/reporting-platform",
+    "start:report-scheduler-v2": "npm run start:scheduler --workspace=@historian/reporting-platform",
+    "start:report-node-monitor": "npm run start:node-monitor --workspace=@historian/reporting-platform",
+    "start:report-outbox": "npm run start:outbox --workspace=@historian/reporting-platform",
+    "start:report-engine-worker": "npm run start:worker --workspace=@historian/reporting-platform",
+    "start:report-mail-worker": "npm run start:mail --workspace=@historian/reporting-platform",
+    "start:report-cleanup": "npm run start:cleanup --workspace=@historian/reporting-platform",
+    "start:report-platform-api": "npm run start:api --workspace=@historian/reporting-platform",
+    "build": "npm run build --workspace=@historian/web",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "9.31.0",
+    "eslint": "9.31.0",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "globals": "16.3.0",
+    "prettier": "3.6.2"
+  }
+}

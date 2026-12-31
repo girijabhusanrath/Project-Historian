@@ -1,0 +1,29 @@
+{
+  "name": "@historian/reporting",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "exports": {
+    "./config": "./src/config.js",
+    "./config-v2": "./src/config-v2.js",
+    "./periods": "./src/periods.js",
+    "./periods-v2": "./src/periods-v2.js",
+    "./templates": "./src/templates.js",
+    "./query": "./src/query.js",
+    "./query-v2": "./src/query-v2.js",
+    "./excel": "./src/excel.js",
+    "./workbook-v2": "./src/workbook-v2.js",
+    "./execution-repository": "./src/execution-repository.js"
+  },
+  "dependencies": {
+    "@office-kit/xlsx": "0.28.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "exceljs": "4.4.0",
+    "luxon": "3.7.2",
+    "zod": "4.4.3"
+  }
+}

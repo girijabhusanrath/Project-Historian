@@ -1,0 +1,10 @@
+CREATE TABLE plant (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    plant_name TEXT NOT NULL,
+ 
+    CONSTRAINT pk_plant
+        PRIMARY KEY (id),
+ 
+    CONSTRAINT uq_plant
+        UNIQUE (plant_name)
+);

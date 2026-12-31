@@ -1,0 +1,12 @@
+{
+  "name": "@historian/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./contracts": "./src/contracts.js",
+    "./errors": "./src/errors.js",
+    "./time": "./src/time.js"
+  }
+}
